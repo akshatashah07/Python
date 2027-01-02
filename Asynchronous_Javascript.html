@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function fetchData(){
+            return new Promise((resolve, reject)=>{
+                setTimeout(()=>{
+                    let success = true;
+                    if (success){
+                        resolve("Data received");
+                    }
+                    else{
+                        reject("Error while fetching data");
+                    }2000;
+                })
+            })
+        }
+
+        async function getData(){
+            try{
+                let result = await fetchData();
+                console.log(result);
+            }
+            catch(error){
+                console.log("Error : ", error)
+            }
+        }
+        getData()
+    </script>
+</body>
+</html>
+<!-- getData() -> try Block -> await fetchData() -> Promise pending(2 sec) -> resolve()-try block continue -> reject()-jump to catch block -->
